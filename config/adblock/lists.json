@@ -1,0 +1,49 @@
+{
+  "engine": "engine.bin",
+  "engine_version": "0.6.0",
+  "fetched_at": "2026-11-27T15:51:27+00:00",
+  "list_urls": [
+    [
+      "easylist",
+      "https://easylist.to/easylist/easylist.txt"
+    ],
+    [
+      "easyprivacy",
+      "https://easylist.to/easylist/easyprivacy.txt"
+    ],
+    [
+      "ublock-filters",
+      "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters.txt"
+    ],
+    [
+      "ublock-privacy",
+      "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/privacy.txt"
+    ]
+  ],
+  "lists": [
+    {
+      "name": "easylist",
+      "url": "https://easylist.to/easylist/easylist.txt",
+      "etag": "",
+      "last_modified": ""
+    },
+    {
+      "name": "easyprivacy",
+      "url": "https://easylist.to/easylist/easyprivacy.txt",
+      "etag": "",
+      "last_modified": ""
+    },
+    {
+      "name": "ublock-filters",
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters.txt",
+      "etag": "",
+      "last_modified": ""
+    },
+    {
+      "name": "ublock-privacy",
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/privacy.txt",
+      "etag": "",
+      "last_modified": ""
+    }
+  ]
+}

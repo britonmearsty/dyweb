@@ -1,0 +1,58 @@
+# dyweb starter blocklist
+# One domain per line. Formats accepted:
+#   ads.example.com
+#   ||ads.example.com^
+#   0.0.0.0 ads.example.com
+# Matching is suffix-based, so "doubleclick.net" also blocks "ad.doubleclick.net".
+# Lines starting with "@@" are exceptions, e.g. "@@ads.example.com".
+# A larger DNS-style list lives in dns-blocklist.txt and is loaded from
+# "adblock_dns_lists" in config/theme.json.
+
+# Google advertising / measurement
+googleadservices.com
+googlesyndication.com
+google-analytics.com
+adservice.google.com
+doubleclick.net
+googletagmanager.com
+googleadapis.l.google.com
+
+# Major ad networks / exchanges
+amazon-adsystem.com
+adnxs.com
+adsrvr.org
+rubiconproject.com
+pubmatic.com
+openx.net
+casalemedia.com
+criteo.com
+taboola.com
+outbrain.com
+sharethrough.com
+moatads.com
+adsafeprotected.com
+scorecardresearch.com
+quantserve.com
+yieldmo.com
+smartadserver.com
+improvedigital.com
+yieldmanager.com
+adtechus.com
+burstnet.com
+contextweb.com
+fastclick.net
+
+# Social pixels / trackers
+connect.facebook.net
+facebook.net
+ads-twitter.com
+static.ads-twitter.com
+analytics.tiktok.com
+bat.bing.com
+mc.yandex.ru
+pixel.quantserve.com
+
+# Common cosmetic / widget ad hosts
+adslot.adserverpub.com
+srv.buysellads.com
+carbonads.com

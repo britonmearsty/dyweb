@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New tab</title>
+<style>
+:root {
+    --background: __BACKGROUND__;
+    --surface: __SURFACE__;
+    --accent: __ACCENT__;
+    --accent-faint: __ACCENT_FAINT__;
+    --text: __TEXT__;
+    --muted: __MUTED__;
+    --border: __BORDER__;
+    --font: __FONT__;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    background-color: var(--background);
+    background-image:
+        radial-gradient(ellipse 60% 50% at 50% 40%, var(--accent-faint), transparent 70%),
+        radial-gradient(circle, var(--accent-faint) 1px, transparent 1.4px);
+    background-size: 100% 100%, 26px 26px;
+    background-position: center, center;
+    color: var(--text);
+    font-family: var(--font);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+main {
+    width: min(580px, 84vw);
+    text-align: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 0 0 30px;
+    opacity: 0.85;
+    user-select: none;
+}
+
+/* Geometric "d": a bowl and an ascender inside a soft accent tile. */
+.mark {
+    position: relative;
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--accent-faint);
+}
+
+.mark::before {
+    content: "";
+    position: absolute;
+    left: 9px;
+    bottom: 9px;
+    width: 20px;
+    height: 20px;
+    border: 3px solid var(--accent);
+    border-radius: 50%;
+}
+
+.mark::after {
+    content: "";
+    position: absolute;
+    left: 26px;
+    top: 9px;
+    width: 3px;
+    height: 27px;
+    border-radius: 2px;
+    background: var(--accent);
+}
+
+.word {
+    color: var(--text);
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: lowercase;
+}
+
+form { margin: 0; }
+
+input {
+    width: 100%;
+    padding: 15px 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font: inherit;
+    font-size: 15px;
+    outline: none;
+    text-align: center;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input::placeholder { color: var(--muted); }
+input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-faint);
+}
+
+#bookmarks {
+    margin-top: 34px;
+}
+
+#bookmarks[hidden] {
+    display: none;
+}
+
+.bookmarks-label {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    user-select: none;
+}
+
+#bookmark-grid {
+    display: grid;
+    gap: 8px;
+    grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+}
+
+.bookmark {
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    display: flex;
+    font-size: 12px;
+    gap: 9px;
+    min-width: 0;
+    overflow: hidden;
+    padding: 9px 10px;
+    text-align: left;
+    text-decoration: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.bookmark:hover {
+    background: var(--accent-faint);
+    border-color: var(--accent);
+}
+
+.bookmark-avatar {
+    align-items: center;
+    background: var(--accent-faint);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    display: flex;
+    flex: 0 0 22px;
+    font-size: 11px;
+    font-weight: 700;
+    height: 22px;
+    justify-content: center;
+    text-transform: uppercase;
+}
+
+.bookmark-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+</style>
+</head>
+<body>
+<main>
+    <div class="logo" aria-label="dyweb"><span class="mark"></span><span class="word">dyweb</span></div>
+    <form id="search" autocomplete="off">
+        <input id="query" type="search" spellcheck="false"
+               aria-label="Search or type a URL"
+               placeholder="Search __ENGINE_NAME__ or type a URL">
+    </form>
+    <section id="bookmarks" hidden>
+        <div class="bookmarks-label">Bookmarks</div>
+        <div id="bookmark-grid"></div>
+    </section>
+</main>
+<script>
+(function () {
+    const template = __SEARCH_TEMPLATE__;
+    const bookmarks = __BOOKMARKS_JSON__;
+    const input = document.getElementById('query');
+
+    function renderBookmarks() {
+        if (!Array.isArray(bookmarks) || !bookmarks.length) return;
+        const section = document.getElementById('bookmarks');
+        const grid = document.getElementById('bookmark-grid');
+        bookmarks.slice(0, 12).forEach(function (bookmark) {
+            const link = document.createElement('a');
+            link.className = 'bookmark';
+            link.href = bookmark.url;
+            link.title = bookmark.title + '\n' + bookmark.url;
+
+            const avatar = document.createElement('span');
+            avatar.className = 'bookmark-avatar';
+            avatar.textContent = (bookmark.title || '?').trim().charAt(0) || '?';
+
+            const title = document.createElement('span');
+            title.className = 'bookmark-title';
+            title.textContent = bookmark.title || bookmark.url;
+
+            link.appendChild(avatar);
+            link.appendChild(title);
+            grid.appendChild(link);
+        });
+        section.hidden = false;
+    }
+
+    function targetFor(value) {
+        const text = value.trim();
+        if (!text) return null;
+        const search = template.replace('{query}', encodeURIComponent(text));
+        if (/\s/.test(text)) return search;
+        if (/^[a-z][a-z0-9+.-]*:/i.test(text)) return text;
+        const host = text.split('/')[0];
+        if (host === 'localhost' || /^\d+\.\d+\.\d+\.\d+$/.test(host) || host.includes('.')) {
+            return 'https://' + text;
+        }
+        return search;
+    }
+
+    document.getElementById('search').addEventListener('submit', function (event) {
+        event.preventDefault();
+        const target = targetFor(input.value);
+        if (target) window.location.href = target;
+    });
+
+    renderBookmarks();
+})();
+</script>
+</body>
+</html>

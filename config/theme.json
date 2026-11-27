@@ -1,0 +1,63 @@
+{
+  "colors": {
+    "background": "#0a0712",
+    "surface": "#140e24",
+    "surface_alt": "#1c1433",
+    "accent": "#7c5cff",
+    "accent_faint": "#7c5cff26",
+    "text": "#e4e0f0",
+    "text_muted": "#9a90b8",
+    "border": "#3a2f5c",
+    "hover": "#231a3d",
+    "selection": "#7c5cff55"
+  },
+  "fonts": {
+    "ui": "\"Inter\", \"Segoe UI\", \"Noto Sans\", sans-serif",
+    "size": 12
+  },
+  "radii": {
+    "tab": 0,
+    "input": 0,
+    "button": 0
+  },
+  "sizes": {
+    "url_bar": 28,
+    "border_width": 1,
+    "tab_rail": 260,
+    "sidebar_handle": 8
+  },
+  "browser": {
+    "home_page": "https://www.google.com/",
+    "search_engine": "https://www.google.com/search?q={query}",
+    "user_agent": "",
+    "user_agent_overrides": {},
+    "persistent_cookies": true,
+    "force_dark_mode": true,
+    "sidebar_mode": "always visible",
+    "adblock_enabled": true,
+    "adblock_dns_lists": ["dns-blocklist.txt"],
+    "adblock_allowlist": [],
+    "adblock_engine_enabled": true,
+    "adblock_cosmetic_engine": true,
+    "adblock_refresh_days": 3,
+    "adblock_filter_lists": [
+      ["easylist", "https://easylist.to/easylist/easylist.txt"],
+      ["easyprivacy", "https://easylist.to/easylist/easyprivacy.txt"],
+      ["ublock-filters", "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters.txt"],
+      ["ublock-privacy", "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/privacy.txt"]
+    ],
+    "bookmarks_file": "",
+    "session_file": "",
+    "suppress_vulkan_warnings": true,
+    "suppress_wayland_textinput_warnings": true,
+    "playback_requires_user_gesture": false,
+    "plugins_enabled": false,
+    "chromium_flags": [
+      "--enable-gpu",
+      "--ignore-gpu-blocklist",
+      "--enable-smooth-scrolling",
+      "--enable-features=VaapiVideoDecoder",
+      "--disable-blink-features=AutomationControlled"
+    ]
+  }
+}
